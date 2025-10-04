@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Peta Terminal & Jalur Sukabumi</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <style>
+    #map {
+      width: 100%;
+      height: 600px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Peta Terminal Jalur & Akses Transportasi Minim - Sukabumi</h2>
+  <div id="map"></div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <script>
+    // Inisialisasi peta, fokus ke Sukabumi
+    var map = L.map('map').setView([-6.9245, 106.9286], 10);
+
+    // Basemap OSM
+    var osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Basemap Satelit
+    var satelite = L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles © Esri'
+    });
+
+    // Marker titik penting
+    var tJalur = L.marker([-6.9245, 106.9286]).bindPopup("<b>Terminal Jalur</b><br>Pusat transportasi utama Sukabumi");
+    var cibadak = L.marker([-6.8776, 106.9187]).bindPopup("<b>Cibadak</b><br>Jalur ramai, tapi akses angkot ke pedalaman minim");
+    var palabuhanRatu = L.marker([-6.9859, 106.5537]).bindPopup("<b>Pelabuhan Ratu</b><br>Transportasi terbatas ke daerah sekitar");
+    var surade = L.marker([-7.3333, 106.9333]).bindPopup("<b>Surade / Ujung Genteng</b><br>Wilayah ujung selatan, jarang ada angkot");
+
+    // Gabungkan ke LayerGroup
+    var markers = L.layerGroup([tJalur, cibadak, palabuhanRatu, surade]).addTo(map);
+
+    // Kontrol Layer
+    var baseMaps = {
+      "OpenStreetMap": osm,
+      "Satelit": satelite
+    };
+
+    var overlayMaps = {
+      "Titik Transportasi Minim": markers
+    };
+
+    L.control.layers(baseMaps, overlayMaps).addTo(map);
+
+    // Skala peta
+    L.control.scale().addTo(map);
+
+    // Event klik → tampilkan koordinat
+    map.on('click', function(e) {
+      alert("Koordinat: " + e.latlng.lat + ", " + e.latlng.lng);
+    });
+  </script>
+</body>
+</html>
